@@ -1,3 +1,4 @@
+import Contact from "./Compos/contact";
 import Navbar from "./Compos/navbar";
 
 const App = () => {

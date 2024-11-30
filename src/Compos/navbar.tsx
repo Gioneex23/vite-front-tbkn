@@ -1,8 +1,11 @@
 import { Link } from "react-scroll";
 import logolargo from "../assets/LogoLargoBlanco.svg";
+import { IoSearchOutline } from "react-icons/io5";
+import { HiOutlineShoppingCart } from "react-icons/hi";
+import { IoPersonCircleOutline } from "react-icons/io5";
 
 const Navbar = () => {
-  const contenido = (
+  /*const contenido = (
     <div>
       <ul>
         <Link to="Principal">
@@ -19,7 +22,7 @@ const Navbar = () => {
         </Link>
       </ul>
     </div>
-  );
+  );*/
   return (
     <nav>
       <div className="h-10vh flex justify justify-between z-50 text-white lg:py-5 px-20 p-4">
@@ -44,8 +47,16 @@ const Navbar = () => {
             </ul>
           </div>
         </div>
-        <div className="my-4">
-          <button className="block  transition">icono</button>
+        <div className="my-4 flex justify-between m">
+          <button className="mr-5">
+            <IoSearchOutline size={28} />
+          </button>
+          <button className="mr-5">
+            <HiOutlineShoppingCart size={28} />
+          </button>
+          <button className="">
+            <IoPersonCircleOutline size={28} />
+          </button>
         </div>
       </div>
     </nav>
