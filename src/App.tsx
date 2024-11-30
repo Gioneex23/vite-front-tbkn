@@ -1,15 +1,13 @@
-import Hola from './Compos/navbar'
-import logo from './LogoRedondo.png'
-import './App.css'
+// import Hola from './Compos/navbar'
+// import logo from './LogoRedondo.png'
+
 
 function App() {
 
 
   return (
     <>
-      <img src={logo} alt="" />
-      <div>tradicion calidad </div>
-      <div><Hola /></div>
+      <div className='bg-slate-700'> </div>
     </>
   )
 }
