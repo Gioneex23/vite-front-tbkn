@@ -1,15 +1,11 @@
-// import Hola from './Compos/navbar'
-// import logo from './LogoRedondo.png'
+import Navbar from "./Compos/navbar";
 
-
-function App() {
-
-
+const App = () => {
   return (
-    <>
-      <div className='bg-slate-700'> </div>
-    </>
-  )
-}
+    <div className="bg-main-yellow">
+      <Navbar />
+    </div>
+  );
+};
 
-export default App
+export default App;
