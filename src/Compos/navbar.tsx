@@ -3,63 +3,74 @@ import logolargo from "../assets/LogoLargoBlanco.svg";
 import { IoSearchOutline } from "react-icons/io5";
 import { HiOutlineShoppingCart } from "react-icons/hi";
 import { IoPersonCircleOutline } from "react-icons/io5";
+import { PiLineVertical } from "react-icons/pi";
 
 const Navbar = () => {
-  /*const contenido = (
-    <div>
-      <ul>
-        <Link to="Principal">
-          <li>Principal</li>
+  /* const contenido = (
+    <div className="lg:hidden block absolute top-16 w-full left-0 right-0 bg-main-yellow transition"> 
+      <ul className="text-center text-x1 p-20">
+        <Link spy={true} smooth={true} to="Principal">
+          <li className="my-4 py-4 border-b border-black hover:bg-black hover:rounded">Principal</li>
         </Link>
-        <Link to="Productos">
-          <li>Lista de Productos</li>
+        <Link spy={true} smooth={true} to="Productos">
+          <li className="my-4 py-4 border-b border-black hover:bg-black hover:rounded">Lista de Productos</li>
         </Link>
-        <Link to="Info">
-          <li>Sobre Nosotros</li>
+        <Link spy={true} smooth={true} to="Info">
+          <li className="my-4 py-4 border-b border-black hover:bg-black hover:rounded">Sobre Nosotros</li>
         </Link>
-        <Link to="Contactos">
-          <li>Contactos</li>
+        <Link spy={true} smooth={true} to="Contactos">
+          <li className="my-4 py-4 border-b border-black hover:bg-black hover:rounded">Contactos</li>
         </Link>
       </ul>
     </div>
   );*/
   return (
-    <nav>
-      <div className="h-10vh flex justify justify-between z-50 text-white lg:py-5 px-20 p-4">
-        <div className="flex  flex-1">
-          <img className="w-1/4" src={logolargo} alt="" />
-        </div>
-        <div className="lg:flex md:flex lg:flex-1 items center justify-end font-normal hidden">
-          <div className="flex-10">
-            <ul className="flex gap-8 mr-16 my-4 text-[18px]">
-              <Link to="Principal">
-                <li>Principal</li>
-              </Link>
-              <Link to="Productos">
-                <li>Lista de Productos</li>
-              </Link>
-              <Link to="Info">
-                <li>Sobre Nosotros</li>
-              </Link>
-              <Link to="Contactos">
-                <li>Contactos</li>
-              </Link>
-            </ul>
+    <>
+      <nav>
+        <div className="h-10vh flex justify justify-between z-50 text-white lg:py-5 px-20 p-4">
+          <div className="flex flex-1">
+            <img className="w-1/3" src={logolargo} alt="" />
+          </div>
+          <div className="lg:flex md:flex lg:flex-1 items mt-2 center justify-center font-normal hidden">
+            <div className="flex-10">
+              <ul className="flex gap-6 mr-24 my-2 text-[18px] ">
+                <Link spy={true} smooth={true} to="Principal">
+                  <li className="hover:text-main-white transition hover:border-main-white cursor-pointer">
+                    Principal
+                  </li>
+                </Link>
+                <Link spy={true} smooth={true} to="Productos">
+                  <li className="hover:text-main-white ml-2 transition hover:border-main-white cursor-pointer">
+                    Productos
+                  </li>
+                </Link>
+                <Link spy={true} smooth={true} to="Info">
+                  <li className="hover:text-main-white transition hover:border-main-white cursor-pointer">
+                    Quienes somos
+                  </li>
+                </Link>
+                <Link spy={true} smooth={true} to="Contactos">
+                  <li className="hover:text-main-white transition hover:border-main-white cursor-pointer">
+                    Contactos
+                  </li>
+                </Link>
+              </ul>
+            </div>
+          </div>
+          <div className="my-4 flex justify-between m">
+            <button className="mr-5 transition ease-in-out delay-20 bg-main-yellow hover:-translate-y-1 hover:scale-110  duration-100">
+              <IoSearchOutline size={28} />
+            </button>
+            <button className="mr-5 transition ease-in-out delay-20 bg-main-yellow hover:-translate-y-1 hover:scale-110  duration-100">
+              <HiOutlineShoppingCart size={28} />
+            </button>
+            <button className=" transition ease-in-out delay-20 bg-main-yellow hover:-translate-y-1 hover:scale-110  duration-100">
+              <IoPersonCircleOutline size={28} />
+            </button>
           </div>
         </div>
-        <div className="my-4 flex justify-between m">
-          <button className="mr-5">
-            <IoSearchOutline size={28} />
-          </button>
-          <button className="mr-5">
-            <HiOutlineShoppingCart size={28} />
-          </button>
-          <button className="">
-            <IoPersonCircleOutline size={28} />
-          </button>
-        </div>
-      </div>
-    </nav>
+      </nav>
+    </>
   );
 };
 export default Navbar;

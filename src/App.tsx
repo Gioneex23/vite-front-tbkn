@@ -3,9 +3,11 @@ import Navbar from "./Compos/navbar";
 
 const App = () => {
   return (
-    <div className="bg-main-yellow">
-      <Navbar />
-    </div>
+    <>
+      <div className="bg-main-yellow">
+        <Navbar />
+      </div>
+    </>
   );
 };
 

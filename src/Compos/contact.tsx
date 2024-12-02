@@ -1,5 +1,5 @@
 const Contact = () => {
-  return <div>hola</div>;
+  return <div className="bg">hola</div>;
 };
 
 export default Contact;
