@@ -1,29 +1,43 @@
+import { useState } from "react";
 import { Link } from "react-scroll";
 import logolargo from "../assets/LogoLargoBlanco.svg";
 import { IoSearchOutline } from "react-icons/io5";
 import { HiOutlineShoppingCart } from "react-icons/hi";
 import { IoPersonCircleOutline } from "react-icons/io5";
-import { PiLineVertical } from "react-icons/pi";
+import { IoIosMenu } from "react-icons/io";
+import { FaTimes } from "react-icons/fa";
+
+// import { PiLineVertical } from "react-icons/pi";
 
 const Navbar = () => {
-  /* const contenido = (
-    <div className="lg:hidden block absolute top-16 w-full left-0 right-0 bg-main-yellow transition"> 
+  const [click, setClick] = useState(false);
+  const handleClick = () => setClick(!click);
+  const contenido = (
+    <div className="lg:hidden block absolute top-16 w-full left-0 right-0 bg-main-yellow transition">
       <ul className="text-center text-x1 p-20">
         <Link spy={true} smooth={true} to="Principal">
-          <li className="my-4 py-4 border-b border-black hover:bg-black hover:rounded">Principal</li>
+          <li className="my-4 py-4 border-b border-black hover:bg-black hover:rounded">
+            Principal
+          </li>
         </Link>
         <Link spy={true} smooth={true} to="Productos">
-          <li className="my-4 py-4 border-b border-black hover:bg-black hover:rounded">Lista de Productos</li>
+          <li className="my-4 py-4 border-b border-black hover:bg-black hover:rounded">
+            Lista de Productos
+          </li>
         </Link>
         <Link spy={true} smooth={true} to="Info">
-          <li className="my-4 py-4 border-b border-black hover:bg-black hover:rounded">Sobre Nosotros</li>
+          <li className="my-4 py-4 border-b border-black hover:bg-black hover:rounded">
+            Sobre Nosotros
+          </li>
         </Link>
         <Link spy={true} smooth={true} to="Contactos">
-          <li className="my-4 py-4 border-b border-black hover:bg-black hover:rounded">Contactos</li>
+          <li className="my-4 py-4 border-b border-black hover:bg-black hover:rounded">
+            Contactos
+          </li>
         </Link>
       </ul>
     </div>
-  );*/
+  );
   return (
     <>
       <nav>
@@ -57,6 +71,12 @@ const Navbar = () => {
               </ul>
             </div>
           </div>
+          <div>{click && contenido}</div>
+
+          <button className="md:hidden mr-40 transition" onClick={handleClick}>
+            {click ? <FaTimes size={40} /> : <IoIosMenu size={40} />}
+          </button>
+
           <div className="my-4 flex justify-between m">
             <button className="mr-5 transition ease-in-out delay-20 bg-main-yellow hover:-translate-y-1 hover:scale-110  duration-100">
               <IoSearchOutline size={28} />
