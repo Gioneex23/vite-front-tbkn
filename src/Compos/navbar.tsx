@@ -43,7 +43,9 @@ const Navbar = () => {
       <nav>
         <div className="h-10vh flex justify justify-between z-50 text-white lg:py-5 px-20 p-4">
           <div className="flex flex-1">
+            <a href="Principal"></a>
             <img className="w-1/3" src={logolargo} alt="" />
+            <a />
           </div>
           <div className="lg:flex md:flex lg:flex-1 items mt-2 center justify-center font-normal hidden">
             <div className="flex-10">
