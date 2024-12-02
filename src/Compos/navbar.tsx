@@ -16,22 +16,22 @@ const Navbar = () => {
     <div className="lg:hidden block absolute top-16 w-full left-0 right-0 bg-main-yellow transition">
       <ul className="text-center text-x1 p-20">
         <Link spy={true} smooth={true} to="Principal">
-          <li className="my-4 py-4 border-b border-black hover:bg-black hover:rounded">
+          <li className="my-4 py-4 hover:text-main-white transition border-b hover:border-main-white cursor-pointer">
             Principal
           </li>
         </Link>
         <Link spy={true} smooth={true} to="Productos">
-          <li className="my-4 py-4 border-b border-black hover:bg-black hover:rounded">
+          <li className="my-4 py-4 hover:text-main-white transition border-b hover:border-main-white cursor-pointer">
             Lista de Productos
           </li>
         </Link>
         <Link spy={true} smooth={true} to="Info">
-          <li className="my-4 py-4 border-b border-black hover:bg-black hover:rounded">
+          <li className="my-4 py-4 hover:text-main-white transition border-b hover:border-main-white cursor-pointer">
             Sobre Nosotros
           </li>
         </Link>
         <Link spy={true} smooth={true} to="Contactos">
-          <li className="my-4 py-4 border-b border-black hover:bg-black hover:rounded">
+          <li className="my-4 py-4 hover:text-main-white transition border-b hover:border-main-white cursor-pointer">
             Contactos
           </li>
         </Link>
@@ -41,13 +41,13 @@ const Navbar = () => {
   return (
     <>
       <nav>
-        <div className="h-10vh flex justify justify-between z-50 text-white lg:py-5 px-20 p-4">
+        <div className="h-10vh flex justify justify-between z-50 text-white lg:py-5 px-20 p-4 ">
           <div className="flex flex-1">
             <a href="Principal"></a>
-            <img className="w-1/3" src={logolargo} alt="" />
+            <img className="lg:w-1/3 sm:w-3/4" src={logolargo} alt="" />
             <a />
           </div>
-          <div className="lg:flex md:flex lg:flex-1 items mt-2 center justify-center font-normal hidden">
+          <div className="lg:flex md:flex lg:flex-1 items mt-2 center justify-center  hidden">
             <div className="flex-10">
               <ul className="flex gap-6 mr-24 my-2 text-[18px] ">
                 <Link spy={true} smooth={true} to="Principal">
@@ -75,7 +75,7 @@ const Navbar = () => {
           </div>
           <div>{click && contenido}</div>
 
-          <button className="md:hidden mr-40 transition" onClick={handleClick}>
+          <button className="md:hidden mx-24 transition" onClick={handleClick}>
             {click ? <FaTimes size={40} /> : <IoIosMenu size={40} />}
           </button>
 
