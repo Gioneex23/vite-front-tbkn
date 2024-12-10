@@ -6,6 +6,8 @@ import { HiOutlineShoppingCart } from "react-icons/hi";
 import { IoPersonCircleOutline } from "react-icons/io5";
 import { IoIosMenu } from "react-icons/io";
 import { FaTimes } from "react-icons/fa";
+/*import { BrowserRouter, Router, Routes, Route } from "react-router-dom";
+import Productos from "../pages/list";*/
 
 // import { PiLineVertical } from "react-icons/pi";
 
@@ -55,7 +57,7 @@ const Navbar = () => {
                     Principal
                   </li>
                 </Link>
-                <Link spy={true} smooth={true} to="Productos">
+                <Link spy={true} smooth={true} to="/products">
                   <li className="hover:text-main-white ml-2 transition hover:border-main-white cursor-pointer">
                     Productos
                   </li>

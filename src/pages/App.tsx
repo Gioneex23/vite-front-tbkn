@@ -1,9 +1,12 @@
-import Contact from "./Compos/contact";
-import Navbar from "./Compos/navbar";
-import fondo from "./assets/fondo.jpg";
-import Categorias from "./Compos/category";
+// import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Navbar from "../Compos/navbar";
+import fondo from "../assets/fondo.jpg";
+import Categorias from "../Compos/category";
 
 const App = () => {
+  /*const toP = (page) => () => {
+    setPage(page);
+  };*/
   return (
     <>
       <div className="bg-main-yellow shadow-xl mb-1">
