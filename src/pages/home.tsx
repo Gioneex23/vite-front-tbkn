@@ -4,7 +4,7 @@ import fondo from "../assets/fondo.jpg";
 import img from "../assets/pc.webp";
 import { Link } from "react-router-dom";
 
-const App = () => {
+const Home = () => {
   /*const toP = (page) => () => {
     setPage(page);
   };*/
@@ -50,4 +50,4 @@ const App = () => {
   );
 };
 
-export default App;
+export default Home;

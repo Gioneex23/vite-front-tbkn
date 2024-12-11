@@ -1,7 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
-import App from "./pages/App.tsx";
+import Home from "./pages/home.tsx";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Lista from "./pages/list.tsx";
 import Error from "./pages/error.tsx";
@@ -11,7 +11,7 @@ import Contact from "./pages/contact.tsx";
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <App />,
+    element: <Home />,
     errorElement: <Error />,
   },
   {
