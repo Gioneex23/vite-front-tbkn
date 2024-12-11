@@ -5,6 +5,8 @@ import App from "./pages/App.tsx";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Lista from "./pages/list.tsx";
 import Error from "./pages/error.tsx";
+import About from "./pages/about.tsx";
+import Contact from "./pages/contact.tsx";
 
 const router = createBrowserRouter([
   {
@@ -15,6 +17,14 @@ const router = createBrowserRouter([
   {
     path: "/list",
     element: <Lista />,
+  },
+  {
+    path: "/about",
+    element: <About />,
+  },
+  {
+    path: "contact",
+    element: <Contact />,
   },
 ]);
 

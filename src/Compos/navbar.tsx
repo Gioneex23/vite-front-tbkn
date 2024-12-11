@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link } from "react-scroll";
+import { Link } from "react-router-dom";
+
 import logolargo from "../assets/LogoLargoBlanco.svg";
 import { IoSearchOutline } from "react-icons/io5";
 import { HiOutlineShoppingCart } from "react-icons/hi";
@@ -17,22 +18,22 @@ const Navbar = () => {
   const contenido = (
     <div className="lg:hidden block absolute top-16 w-full left-0 right-0 bg-main-yellow transition">
       <ul className="text-center text-x1 p-20">
-        <Link spy={true} smooth={true} to="Principal">
+        <Link to="/">
           <li className="my-4 py-4 hover:text-main-white transition border-b hover:border-main-white cursor-pointer">
             Principal
           </li>
         </Link>
-        <Link spy={true} smooth={true} to="Productos">
+        <Link to="/list">
           <li className="my-4 py-4 hover:text-main-white transition border-b hover:border-main-white cursor-pointer">
-            Lista de Productos
+            Productos
           </li>
         </Link>
-        <Link spy={true} smooth={true} to="Info">
+        <Link to="/about">
           <li className="my-4 py-4 hover:text-main-white transition border-b hover:border-main-white cursor-pointer">
-            Sobre Nosotros
+            Quienes Somos
           </li>
         </Link>
-        <Link spy={true} smooth={true} to="Contactos">
+        <Link to="Contactos">
           <li className="my-4 py-4 hover:text-main-white transition border-b hover:border-main-white cursor-pointer">
             Contactos
           </li>
@@ -52,22 +53,22 @@ const Navbar = () => {
           <div className="lg:flex md:flex lg:flex-1 items mt-2 center justify-center  hidden">
             <div className="flex-10">
               <ul className="flex gap-6 mr-24 my-2 text-[18px] ">
-                <Link spy={true} smooth={true} to="Principal">
+                <Link to="/">
                   <li className="hover:text-main-white transition hover:border-main-white cursor-pointer">
                     Principal
                   </li>
                 </Link>
-                <Link spy={true} smooth={true} to="/products">
+                <Link to="/list">
                   <li className="hover:text-main-white ml-2 transition hover:border-main-white cursor-pointer">
                     Productos
                   </li>
                 </Link>
-                <Link spy={true} smooth={true} to="Info">
+                <Link to="/about">
                   <li className="hover:text-main-white transition hover:border-main-white cursor-pointer">
                     Quienes somos
                   </li>
                 </Link>
-                <Link spy={true} smooth={true} to="Contactos">
+                <Link to="/contact">
                   <li className="hover:text-main-white transition hover:border-main-white cursor-pointer">
                     Contactos
                   </li>
