@@ -1,7 +1,7 @@
 // import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "../Compos/navbar";
 import fondo from "../assets/fondo.jpg";
-import img from "../assets/pc.webp";
+import pcimg from "../assets/pc.webp";
 import { Link } from "react-router-dom";
 
 const Home = () => {
@@ -28,19 +28,19 @@ const Home = () => {
         <div className="flex justify justify-between lg:py-5 px-20 p-20 mb-10 ">
           <div className="ml-20 h-10vh ">
             <Link to="/list">
-              <img src={img} alt="" />
+              <img src={pcimg} alt="" />
               <h2 className="flex justify-center">Categoria 1</h2>
             </Link>
           </div>
           <div className="h-10vh ">
             <Link to="/list">
-              <img src={img} alt="" />
+              <img src={pcimg} alt="" />
               <h2 className="flex justify-center">Categoria 2</h2>
             </Link>
           </div>
           <div className="mr-20 h-10vh ">
             <Link to="/list">
-              <img src={img} alt="" />
+              <img src={pcimg} alt="" />
               <h2 className="flex justify-center">Categoria 3</h2>
             </Link>
           </div>

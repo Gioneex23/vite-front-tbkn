@@ -52,7 +52,7 @@ const Navbar = () => {
           </div>
           <div className="lg:flex md:flex lg:flex-1 items mt-2 center justify-center  hidden">
             <div className="flex-10">
-              <ul className="flex gap-6 mr-24 my-2 text-[18px] ">
+              <ul className="flex gap-6 mr-24 my-4 text-[18px] ">
                 <Link to="/">
                   <li className="hover:text-main-white transition hover:border-main-white cursor-pointer">
                     Principal

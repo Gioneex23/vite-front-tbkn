@@ -9,6 +9,7 @@ export default {
     "main-yellow":'#d2bc72',
     "main-black":"#00000099",
     "main-white":"#ffffff",
+    "black":"000000",
     },
     extend: {},
   },
