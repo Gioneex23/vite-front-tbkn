@@ -1,4 +1,5 @@
 import Navbar from "../Compos/navbar";
+import Footer from "../Compos/footer";
 
 const About = () => {
   return (
@@ -7,6 +8,7 @@ const About = () => {
         <Navbar />
       </div>
       <h1>hola</h1>
+      <Footer />
     </>
   );
 };

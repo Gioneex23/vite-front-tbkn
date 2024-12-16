@@ -33,7 +33,7 @@ const Navbar = () => {
             Quienes Somos
           </li>
         </Link>
-        <Link to="Contactos">
+        <Link to="/contact">
           <li className="my-4 py-4 hover:text-main-white transition border-b hover:border-main-white cursor-pointer">
             Contactos
           </li>
