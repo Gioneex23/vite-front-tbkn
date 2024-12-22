@@ -7,6 +7,8 @@ import Lista from "./pages/list.tsx";
 import Error from "./pages/error.tsx";
 import About from "./pages/about.tsx";
 import Contact from "./pages/contact.tsx";
+import Info from "./pages/info.tsx";
+import Carrito from "./pages/littlecar.tsx";
 
 const router = createBrowserRouter([
   {
@@ -25,6 +27,14 @@ const router = createBrowserRouter([
   {
     path: "/contact",
     element: <Contact />,
+  },
+  {
+    path: "/info",
+    element: <Info />,
+  },
+  {
+    path: "/carrito",
+    element: <Carrito />,
   },
 ]);
 
