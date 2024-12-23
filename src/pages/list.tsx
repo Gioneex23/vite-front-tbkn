@@ -11,27 +11,9 @@ const Lista = () => {
           <Navbar />
         </div>
         <div className="flex flex-wrap justify-center">
-          <Product
-            image={pcimg}
-            name="Producto 1"
-            price={9.99}
-            rating={4}
-            reviews={10}
-          />
-          <Product
-            image="https://via.placeholder.com/300"
-            name="Producto 2"
-            price={19.99}
-            rating={3}
-            reviews={5}
-          />
-          <Product
-            image="https://via.placeholder.com/300"
-            name="Producto 3"
-            price={29.99}
-            rating={5}
-            reviews={15}
-          />
+          <Product image={pcimg} name="Producto 1" price={9.99} reviews={10} />
+          <Product image={pcimg} name="Producto 2" price={19.99} reviews={5} />
+          <Product image={pcimg} name="Producto 3" price={29.99} reviews={15} />
         </div>
         <Footer />
       </div>

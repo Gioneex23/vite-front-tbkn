@@ -7,6 +7,9 @@ const About = () => {
       <div className="bg-main-yellow shadow-xl mb-1">
         <Navbar />
       </div>
+      <div>
+        <h1>Quienes somos</h1>
+      </div>
       <h1>hola</h1>
       <Footer />
     </>
