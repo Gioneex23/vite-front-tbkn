@@ -1,8 +1,8 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
-import Home from "./pages/home.tsx";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import Home from "./pages/home.tsx";
 import Lista from "./pages/list.tsx";
 import Error from "./pages/error.tsx";
 import About from "./pages/about.tsx";
