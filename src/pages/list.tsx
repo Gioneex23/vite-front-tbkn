@@ -2,7 +2,6 @@ import Navbar from "../Compos/navbar";
 import Footer from "../Compos/footer";
 import Product from "../Compos/product";
 import pcimg from "../assets/pc.webp";
-import Carro from "../Compos/carro";
 
 const Lista = () => {
   return (
@@ -12,10 +11,7 @@ const Lista = () => {
           <Navbar />
         </div>
         <div className="flex ">
-          <div className=" ">
-            <Carro image={pcimg} name="Producto 1" price={9.99} reviews={0} />
-          </div>
-          <div className=" ml-10 flex flex-wrap justify-end ">
+          <div className=" flex flex-wrap justify-center ">
             <Product
               image={pcimg}
               name="Producto 1"
