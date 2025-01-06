@@ -11,7 +11,7 @@ const Home = () => {
   };*/
   return (
     <>
-      <div className="bg-main-yellow shadow-xl mb-1">
+      <div className="">
         <Navbar />
       </div>
       <div>

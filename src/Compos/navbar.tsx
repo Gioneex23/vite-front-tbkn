@@ -7,6 +7,7 @@ import { HiOutlineShoppingCart } from "react-icons/hi";
 import { IoPersonCircleOutline } from "react-icons/io5";
 import { IoIosMenu } from "react-icons/io";
 import { FaTimes } from "react-icons/fa";
+
 /*import { BrowserRouter, Router, Routes, Route } from "react-router-dom";
 import Productos from "../pages/list";*/
 
@@ -69,11 +70,13 @@ const Navbar: React.FC = () => {
   return (
     <>
       <nav>
-        <div className="h-10vh flex justify-between z-50 text-white lg:py-5 px-20 p-4">
+        <div className="h-10vh flex justify-between z-50 text-white lg:py-5 px-20 p-4 bg-main-yellow shadow-xl mb-1">
           <div className="flex flex-1">
-            <a href="Principal"></a>
-            <img className="lg:w-1/3 sm:w-3/4" src={logolargo} alt="" />
-            <a />
+            <Link to="/">
+              <a href="Principal"></a>
+              <img className="lg:w-1/3 sm:w-3/4 mt-3" src={logolargo} alt="" />
+              <a />
+            </Link>
           </div>
           <div className="lg:flex md:flex lg:flex-1 items mt-2 center justify-center hidden">
             <div className="flex-10">
@@ -125,7 +128,7 @@ const Navbar: React.FC = () => {
                 />
               </form>
             )}
-            <Link to="/carrito">
+            <Link to="/carro">
               <button className="mr-5 mt-1 transition ease-in-out delay-20 bg-main-yellow hover:-translate-y-1 hover:scale-110 duration-100">
                 <HiOutlineShoppingCart size={28} />
               </button>
