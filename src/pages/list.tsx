@@ -19,8 +19,6 @@ const Lista = () => {
    *      .catch((error) => console.error('Error:', error));
    *  }, []); */
   const [productos, setProductos] = useState([]);
-
-
   useEffect(() => {
     fetch('http://localhost:5000/api/productos') // URL del backend
       .then((response) => response.json()) // Parsear respuesta JSON
@@ -28,20 +26,10 @@ const Lista = () => {
       .catch((error) => console.error('Error:', error));
   }, []);
   
-  console.log("Entro");
 
   
   return (
     <>
-	  <div>
-		<h1>Lista de Productos</h1>
-    <ul>
-      {productos.map((producto) => (
-        <li key={producto.id}>{producto.nombre}</li> // Cambia según los campos de tu tabla
-      ))}
-    </ul>
-    </div>
-
 	
     <div className="">
       <div className="bg-main-yellow shadow-xl mb-1">
@@ -54,12 +42,17 @@ const Lista = () => {
           <Carro image={pcimg} name="Producto 1" price={9.99} reviews={0} />
 		</div>
 		<div className=" ml-10 flex flex-wrap justify-end ">
-          <Product
-			image={pcimg}
-				  name="Producto 1"
-				  price={9.99}
-				  reviews={10}
-          />
+		  /* Formating ALL the components from the data base */
+		  {productos.map((producto) =>
+			<Product
+			  image={pcimg}
+			  name={producto.nombre}
+			  price={producto.precio}
+			  desc={producto.descripcion}
+			  reviews={10}
+			/>
+		  )}
+          
           {/* <Product
 			  image={pcimg}
 			  name="Producto 2"
