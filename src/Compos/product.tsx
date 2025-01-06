@@ -8,14 +8,18 @@ export interface ProductProps {
   desc: string;
 }
 
-const Product: React.FC<ProductProps> = ({ image, name, price, reviews,desc }) => {
+const Product: React.FC<ProductProps> = ({
+  image,
+  name,
+  price,
+  reviews,
+  desc,
+}) => {
   return (
     <div className="flex items-center justify-center border-b-2 border-black p-4">
-      {/* Imagen del producto */}
       <div className="object-cover ">
         <img className="w-24 h-24 object-cover " src={image} alt={name} />
       </div>
-      {/* Descripción del producto */}
       <div className="flex-1 px-[10vh]">
         <div className="font-bold text-xl mb-2">{name}</div>
         <p className="text-gray-700 text-base">${price.toFixed(2)}</p>
@@ -26,7 +30,7 @@ const Product: React.FC<ProductProps> = ({ image, name, price, reviews,desc }) =
         </div>
       </div>
       <div className="px-[10vh]">
-        <div className=" text-xl mb-2">{desc}</div>        
+        <div className=" text-xl mb-2">{desc}</div>
       </div>
       <div className="px-[10vh]">
         <button className="text-black font-bold py-2 ">

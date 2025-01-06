@@ -9,7 +9,13 @@ const Carro = () => {
         <Navbar />
       </div>
       <div className="flex flex-col">
-        <Product image={pcimg} name="Producto 1" price={9.99} reviews={10} />
+        <Product
+          image={pcimg}
+          name="Producto 1"
+          price={9.99}
+          reviews={10}
+          desc="a"
+        />
       </div>
     </>
   );
