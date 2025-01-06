@@ -133,7 +133,7 @@ const Navbar: React.FC = () => {
                 <HiOutlineShoppingCart size={28} />
               </button>
             </Link>
-            <Link to="/info">
+            <Link to="/login">
               <button className=" mt-1 transition ease-in-out delay-20 bg-main-yellow hover:-translate-y-1 hover:scale-110 duration-100">
                 <IoPersonCircleOutline size={28} />
               </button>

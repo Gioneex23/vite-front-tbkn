@@ -6,9 +6,6 @@ import pcimg from "../assets/pc.webp";
 import { Link } from "react-router-dom";
 
 const Home = () => {
-  /*const toP = (page) => () => {
-    setPage(page);
-  };*/
   return (
     <>
       <div className="">

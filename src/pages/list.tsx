@@ -29,17 +29,8 @@ const Lista = () => {
           <Navbar />
         </div>
 
-        <div className="flex ">
-          <div className=" ">
-            <Product
-              image={pcimg}
-              name="Producto 1"
-              price={9.99}
-              reviews={0}
-              desc="a"
-            />
-          </div>
-          <div className=" ml-10 flex flex-wrap justify-end ">
+        <div className="">
+          <div className=" flex flex-col justify-center mx-5  ">
             {/* Formating ALL the components from the data base */}
             {productos.map((producto) => (
               <Product
@@ -50,19 +41,6 @@ const Lista = () => {
                 reviews={10}
               />
             ))}
-            {/* <Product
-			  image={pcimg}
-			  name="Producto 2"
-			  price={19.99}
-			  reviews={5}s
-
-			  />
-			  <Product
-			  image={pcimg}
-			  name="Producto 3"
-			  price={29.99}
-			  reviews={15}
-			  /> */}
           </div>
         </div>
 
