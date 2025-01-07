@@ -32,10 +32,18 @@ const Product: React.FC<ProductProps> = ({
       <div className="px-[10vh]">
         <div className=" text-xl mb-2">{desc}</div>
       </div>
-      <div className="px-[10vh]">
+      <div className="px-[10vh] flex flex-col">
         <button className="text-black font-bold py-2 ">
           Agregar al carrito
         </button>
+        <form action="" className="items-center justify-items-center">
+          <input
+            type="number"
+            name=""
+            id=""
+            className="w-10 border rounded-md"
+          />
+        </form>
       </div>
     </div>
   );

@@ -71,16 +71,16 @@ const Navbar: React.FC = () => {
     <>
       <nav>
         <div className="h-10vh flex justify-between z-50 text-white lg:py-5 px-20 p-4 bg-main-yellow shadow-xl mb-1">
-          <div className="flex flex-1">
+          <div className="flex w-[35vh] mr-5 mt-1">
             <Link to="/">
               <a href="Principal"></a>
-              <img className="lg:w-1/3 sm:w-3/4 mt-3" src={logolargo} alt="" />
+              <img className="fit" src={logolargo} alt="" />
               <a />
             </Link>
           </div>
-          <div className="lg:flex md:flex lg:flex-1 items mt-2 center justify-center hidden">
+          <div className="lg:flex md:flex lg:flex-1 items mt-2 center justify-end hidden">
             <div className="flex-10">
-              <ul className="flex gap-6 mr-24 my-4 text-[18px]">
+              <ul className="flex gap-6 mr-24 my-3 text-[18px]">
                 <Link to="/">
                   <li className="hover:text-main-white transition hover:border-main-white cursor-pointer">
                     Principal
