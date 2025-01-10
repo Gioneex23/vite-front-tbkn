@@ -1,5 +1,6 @@
 import Footer from "../Compos/footer";
 import Navbar from "../Compos/navbar";
+import { Link } from "react-router-dom";
 
 const Contact = () => {
   return (
@@ -8,6 +9,7 @@ const Contact = () => {
         <Navbar />
       </div>
       <h1>adios</h1>
+      <Link to="/dash">a</Link>
       <Footer />
     </>
   );

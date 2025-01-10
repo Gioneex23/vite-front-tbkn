@@ -11,6 +11,7 @@ import Info from "./pages/info.tsx";
 import Carro from "./pages/carro.tsx";
 import Login from "./pages/login.tsx";
 import Signin from "./pages/signin.tsx";
+import Dash from "./pages/dash.tsx";
 
 const router = createBrowserRouter([
   {
@@ -45,6 +46,10 @@ const router = createBrowserRouter([
   {
     path: "/signin",
     element: <Signin />,
+  },
+  {
+    path: "/dash",
+    element: <Dash />,
   },
 ]);
 
