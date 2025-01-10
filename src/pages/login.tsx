@@ -38,7 +38,7 @@ const Login = () => {
                 className="form-check-input p-2 cursor-pointer"
                 type="checkbox"
               />
-              <div className="pt-1 p-1  text-sm">Mantener sesión iniciada</div>
+              <p className="pt-1 p-1  text-sm">Mantener sesión iniciada</p>
               <a
                 href="#"
                 className="text-main-yellow font-bold ps-5 flex  text-sm"
@@ -57,9 +57,9 @@ const Login = () => {
           </div>
           <div className="flex gap-1 justify-center mt-10">
             <p>No tienes cuenta? </p>
-            <a href="#" className=" text-main-yellow font-bold">
-              Registrarse
-            </a>
+            <Link to="/signin">
+              <p className=" text-main-yellow font-bold">Registrarse</p>
+            </Link>
           </div>
           <div className="mt-8 flex justify-around">
             <div className="">
