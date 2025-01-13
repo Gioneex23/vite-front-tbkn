@@ -49,7 +49,7 @@ const Signin = () => {
         alert("Error al registrar el usuario: " + error.error);
       }
     } catch (error) {
-      console.error("Error al conectar con el xservidor:", error);
+      console.error("Error al conectar con el servidor:", error);
       alert("No se pudo conectar con el servidor");
     }
   };

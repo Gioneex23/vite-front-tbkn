@@ -1,14 +1,67 @@
 import { Link } from "react-router-dom";
 import { FaGoogle } from "react-icons/fa";
 import { FaFacebookF } from "react-icons/fa";
+import { useState } from "react";
 
 const Login = () => {
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+  });
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+  
+    try {
+      const response = await fetch(`http://localhost:5000/api/usuarios/email/${formData.email}`, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+      
+      if (response.ok) {
+        const data = await response.json();
+        console.log("Usuario encontrado:", data);
+  
+        if (data.password === formData.password) {
+          // Crear sesión en sessionStorage
+          sessionStorage.setItem("user", JSON.stringify(data));
+  
+          alert("Usuario autenticado exitosamente");
+          console.log("Usuario autenticado:", data);
+  
+          // Redirigir a otra página (opcional)
+          window.location.href = "/list";
+        } else {
+          alert("Contraseña incorrecta");
+        }
+      } else {
+        const error = await response.json();
+        alert("Correo electrónico incorrecto: " + error.error);
+      }
+    } catch (error) {
+      console.error("Error al conectar con el servidor:", error);
+      alert("No se pudo conectar con el servidor");
+    }
+  };
+  
+
+
   return (
     <div className="bg-main-yellow flex justify-center items-center min-h-screen">
       <form
         className="w-full flex justify-center items-center"
         action=""
         method="post"
+        onSubmit={handleSubmit}
       >
         <div className="form-group bg-main-white p-20 rounded-2xl grid shadow m-5">
           <p className="text-center text-4xl font-bold text-main-black ">
@@ -21,6 +74,8 @@ const Login = () => {
               type="email"
               placeholder="Correo Electrónico"
               autoComplete="email"
+              value={formData.email}
+              onChange={handleChange}
             />
           </div>
           <div className="py-5 ">
@@ -30,6 +85,8 @@ const Login = () => {
               type="password"
               placeholder="Contraseña"
               autoComplete="current-password"
+              value={formData.password}
+              onChange={handleChange}
             />
           </div>
           <div className="flex justify-center mt-5">
