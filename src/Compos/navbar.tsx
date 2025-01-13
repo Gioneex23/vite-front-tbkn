@@ -39,6 +39,19 @@ const Navbar: React.FC = () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
+  let diruser = "";
+  const user = sessionStorage.getItem("user")
+    ? JSON.parse(sessionStorage.getItem("user")!)
+    : null;
+  console.log("Usuario en sesión:", user);
+
+  if (user) {
+    console.log("Usuario en sesión:", user);
+    diruser = "/info";
+  }else {
+    console.log("No hay usuario en sesión");
+    diruser = "/login";
+  }
 
   const contenido = (
     <div className="lg:hidden block absolute top-16 w-full left-0 right-0 bg-main-yellow transition">
@@ -123,7 +136,7 @@ const Navbar: React.FC = () => {
                 <HiOutlineShoppingCart size={28} />
               </button>
             </Link>
-            <Link to="/login">
+            <Link to={diruser}>
               <button className=" mt-1 transition ease-in-out delay-20 bg-main-yellow hover:-translate-y-1 hover:scale-110 duration-100">
                 <IoPersonCircleOutline size={28} />
               </button>
