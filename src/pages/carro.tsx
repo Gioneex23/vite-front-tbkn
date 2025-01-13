@@ -9,14 +9,31 @@ const Carro = () => {
       <div className="">
         <Navbar />
       </div>
-      <div className="flex flex-col">
-        <Product
-          image={pcimg}
-          name="Producto 1"
-          price={9.99}
-          reviews={10}
-          desc="a"
-        />
+      <div className="">
+        <div className="flex justify-between my-5">
+          <div className="p-4 ml-10">Productos: n</div>
+          <div className="mr-10">
+            <button className="bg-main-yellow rounded-md p-4">
+              Realizar Compra
+            </button>
+          </div>
+        </div>
+        <div className="mx-10 border border-1 rounded-md shadow-xl">
+          <Product
+            image={pcimg}
+            name="Producto 1"
+            price={9.99}
+            reviews={10}
+            desc="a"
+          />
+          <Product
+            image={pcimg}
+            name="Producto 1"
+            price={9.99}
+            reviews={10}
+            desc="a"
+          />
+        </div>
       </div>
       <Footer />
     </>
