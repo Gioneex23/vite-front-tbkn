@@ -58,11 +58,6 @@ const Navbar: React.FC = () => {
             Quienes Somos
           </li>
         </Link>
-        <Link to="/contact">
-          <li className="my-4 py-4 hover:text-main-white transition border-b hover:border-main-white cursor-pointer">
-            Contactos
-          </li>
-        </Link>
       </ul>
     </div>
   );
@@ -94,11 +89,6 @@ const Navbar: React.FC = () => {
                 <Link to="/about">
                   <li className="hover:text-main-white transition hover:border-main-white cursor-pointer">
                     Quienes somos
-                  </li>
-                </Link>
-                <Link to="/contact">
-                  <li className="hover:text-main-white transition hover:border-main-white cursor-pointer">
-                    Contactos
                   </li>
                 </Link>
               </ul>

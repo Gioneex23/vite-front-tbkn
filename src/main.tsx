@@ -6,13 +6,11 @@ import Home from "./pages/home.tsx";
 import Lista from "./pages/list.tsx";
 import Error from "./pages/error.tsx";
 import About from "./pages/about.tsx";
-import Contact from "./pages/contact.tsx";
 import Info from "./pages/info.tsx";
 import Carro from "./pages/carro.tsx";
 import Login from "./pages/login.tsx";
 import Signin from "./pages/signin.tsx";
 import Dash from "./pages/dash.tsx";
-
 
 const router = createBrowserRouter([
   {
@@ -27,10 +25,6 @@ const router = createBrowserRouter([
   {
     path: "/about",
     element: <About />,
-  },
-  {
-    path: "/contact",
-    element: <Contact />,
   },
   {
     path: "/info",

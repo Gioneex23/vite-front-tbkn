@@ -36,11 +36,6 @@ const Footer = () => {
                   Quienes Somos
                 </li>
               </Link>
-              <Link to="/contact">
-                <li className="py-2 hover:text-main-white transition cursor-pointer">
-                  Contactos
-                </li>
-              </Link>
             </ul>
           </div>
 
