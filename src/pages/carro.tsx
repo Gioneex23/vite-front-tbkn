@@ -1,3 +1,4 @@
+import Footer from "../Compos/footer";
 import Navbar from "../Compos/navbar";
 import Product from "../Compos/product";
 import pcimg from "../assets/pc.webp";
@@ -17,6 +18,7 @@ const Carro = () => {
           desc="a"
         />
       </div>
+      <Footer />
     </>
   );
 };
