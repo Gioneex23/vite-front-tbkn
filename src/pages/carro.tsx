@@ -26,8 +26,20 @@ const Carro = () => {
             </div>
           </div>
           <div className="mx-10 border-2 border-b-0 border-main-black  rounded-md shadow-xl">
-            <ProductCar image={pcimg} name="Producto 1" price={9.99} desc="a" />
-            <ProductCar image={pcimg} name="Producto 1" price={9.99} desc="a" />
+            <ProductCar
+              image={pcimg}
+              name="Producto 1"
+              price={9.99}
+              desc="a"
+              stock={0}
+            />
+            <ProductCar
+              image={pcimg}
+              name="Producto 1"
+              price={9.99}
+              desc="a"
+              stock={0}
+            />
           </div>
         </div>
         <Footer />
