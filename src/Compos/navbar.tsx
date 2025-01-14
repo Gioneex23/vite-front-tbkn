@@ -48,7 +48,7 @@ const Navbar: React.FC = () => {
   if (user) {
     console.log("Usuario en sesión:", user);
     diruser = "/info";
-  }else {
+  } else {
     console.log("No hay usuario en sesión");
     diruser = "/login";
   }
