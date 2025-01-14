@@ -4,10 +4,26 @@ export interface ProductProps {
   image: string;
   name: string;
   price: number;
+<<<<<<< HEAD
+  reviews: number;
+  stock: number;
+  desc: string;
+}
+
+const Product: React.FC<ProductProps> = ({
+  image,
+  name,
+  price,
+  reviews,
+  stock,
+  desc,
+}) => {
+=======
   desc: string;
 }
 
 const Product: React.FC<ProductProps> = ({ image, name, price, desc }) => {
+>>>>>>> origin/main
   return (
     <>
       <div className="flex items-center justify-center border-b-2 border-main-black  p-4">
@@ -31,7 +47,12 @@ const Product: React.FC<ProductProps> = ({ image, name, price, desc }) => {
               name="num_items"
               id="num_items"
               min="0"
+<<<<<<< HEAD
+			  max={stock}
+              className="w-12 border rounded-md flex ml-10"
+=======
               className="w-12 border rounded-md flex ml-10 text-center"
+>>>>>>> origin/main
             />
           </form>
         </div>
