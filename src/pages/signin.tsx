@@ -32,7 +32,7 @@ const Signin = () => {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-		  tipo : "C",
+          tipo: "C",
           nombre: formData.nombre_user,
           apellido: formData.apellido_user,
           email: formData.email,
