@@ -19,6 +19,7 @@ const Lista = () => {
     ? JSON.parse(sessionStorage.getItem("user")!)
     : null;
   console.log("Usuario en sesión:", user);
+  
 
   return (
     <>
@@ -28,23 +29,24 @@ const Lista = () => {
           <Navbar />
         </div>
 
-        <div className="">
-          <div className=" flex flex-col justify-center mx-5  ">
-            {/* Formating ALL the components from the data base */}
-            {productos.map((producto) => (
-              <Product
-                image={pcimg}
-                name={producto.nombre}
-                price={producto.precio}
-                desc={producto.descripcion}
-                reviews={10}
-              />
-            ))}
-          </div>
-        </div>
-
-        <Footer />
+    <div className="">
+      <div className=" flex flex-col justify-center mx-5  ">
+        {/* Formating ALL the components from the data base */}
+        {productos.map((producto) => (
+          <Product
+            image={pcimg}
+            name={producto.nombre}
+            price={producto.precio}
+            desc={producto.descripcion}
+            reviews={10}
+			stock={producto.stock}
+          />
+        ))}
       </div>
+    </div>
+
+    <Footer />
+    </div>
     </>
   );
 };

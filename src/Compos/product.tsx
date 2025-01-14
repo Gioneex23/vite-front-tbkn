@@ -5,6 +5,7 @@ export interface ProductProps {
   name: string;
   price: number;
   reviews: number;
+  stock: number;
   desc: string;
 }
 
@@ -13,6 +14,7 @@ const Product: React.FC<ProductProps> = ({
   name,
   price,
   reviews,
+  stock,
   desc,
 }) => {
   return (
@@ -43,6 +45,7 @@ const Product: React.FC<ProductProps> = ({
               name="num_items"
               id="num_items"
               min="0"
+			  max={stock}
               className="w-12 border rounded-md flex ml-10"
             />
           </form>
