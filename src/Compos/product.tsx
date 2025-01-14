@@ -4,17 +4,10 @@ export interface ProductProps {
   image: string;
   name: string;
   price: number;
-  reviews: number;
   desc: string;
 }
 
-const Product: React.FC<ProductProps> = ({
-  image,
-  name,
-  price,
-  reviews,
-  desc,
-}) => {
+const Product: React.FC<ProductProps> = ({ image, name, price, desc }) => {
   return (
     <>
       <div className="flex items-center justify-center border-b-2 border-main-black  p-4">
@@ -24,11 +17,6 @@ const Product: React.FC<ProductProps> = ({
         <div className=" px-[10vh] ">
           <div className="font-bold text-xl mb-2">{name}</div>
           <p className="text-gray-700 text-base">${price.toFixed(2)}</p>
-          <div className="flex items-center mt-2">
-            <div className="flex items-center"></div>
-            <p>Opiniones</p>
-            <span className=" ml-2 text-gray-600">({reviews})</span>
-          </div>
         </div>
         <div className="flex-1 px-[10vh] ">
           <div className=" text-xl mb-2">{desc}</div>
@@ -43,7 +31,7 @@ const Product: React.FC<ProductProps> = ({
               name="num_items"
               id="num_items"
               min="0"
-              className="w-12 border rounded-md flex ml-10"
+              className="w-12 border rounded-md flex ml-10 text-center"
             />
           </form>
         </div>

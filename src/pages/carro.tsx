@@ -1,6 +1,7 @@
 import Footer from "../Compos/footer";
 import Navbar from "../Compos/navbar";
 import Product from "../Compos/product";
+import ProductCar from "../Compos/product_car";
 import pcimg from "../assets/pc.webp";
 
 const Carro = () => {
@@ -18,21 +19,9 @@ const Carro = () => {
             </button>
           </div>
         </div>
-        <div className="mx-10 border border-1 rounded-md shadow-xl">
-          <Product
-            image={pcimg}
-            name="Producto 1"
-            price={9.99}
-            reviews={10}
-            desc="a"
-          />
-          <Product
-            image={pcimg}
-            name="Producto 1"
-            price={9.99}
-            reviews={10}
-            desc="a"
-          />
+        <div className="mx-10  border-2 border-b-0 rounded-sm shadow-xl border-main-black">
+          <ProductCar image={pcimg} name="Producto 1" price={9.99} desc="a" />
+          <ProductCar image={pcimg} name="Producto 1" price={9.99} desc="a" />
         </div>
       </div>
       <Footer />
