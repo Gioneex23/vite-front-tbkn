@@ -4,40 +4,61 @@ import Product from "../Compos/product";
 import pcimg from "../assets/pc.webp";
 
 const Carro = () => {
-  return (
-    <>
+  const user = sessionStorage.getItem("user")
+			 ? JSON.parse(sessionStorage.getItem("user")!)
+			 : null;
+  console.log("Usuario en sesión:", user);
+
+  if(user){
+	return (
+      <>
+		<div className="">
+          <Navbar />
+		</div>
       <div className="">
-        <Navbar />
-      </div>
-      <div className="">
-        <div className="flex justify-between my-5">
+		<div className="flex justify-between my-5">
           <div className="p-4 ml-10">Productos: n</div>
           <div className="mr-10">
-            <button className="bg-main-yellow rounded-md p-4">
+			<button className="bg-main-yellow rounded-md p-4">
               Realizar Compra
-            </button>
+			</button>
           </div>
-        </div>
-        <div className="mx-10 border border-1 rounded-md shadow-xl">
+		</div>
+		<div className="mx-10 border border-1 rounded-md shadow-xl">
           <Product
-            image={pcimg}
-            name="Producto 1"
-            price={9.99}
-            reviews={10}
-            desc="a"
+			image={pcimg}
+			name="Producto 1"
+			price={9.99}
+			reviews={10}
+			desc="a"
           />
           <Product
-            image={pcimg}
-            name="Producto 1"
-            price={9.99}
-            reviews={10}
-            desc="a"
+			image={pcimg}
+			name="Producto 1"
+			price={9.99}
+			reviews={10}
+			desc="a"
           />
-        </div>
+		</div>
       </div>
       <Footer />
-    </>
-  );
+      </>
+	);
+  } else {
+	return(
+	  <>
+		<div className="">
+          <Navbar />
+		</div>
+      <div className="">
+		<div className="flex justify-between my-5">
+		  Ingresa a la sesion primero 
+		</div>
+      </div>
+      <Footer />
+      </>
+	);
+  }
 };
 
 export default Carro;
