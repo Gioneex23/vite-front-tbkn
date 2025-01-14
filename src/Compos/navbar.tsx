@@ -82,68 +82,76 @@ const Navbar: React.FC = () => {
           <div className="flex w-[35vh] mr-5 mt-1">
             <Link to="/">
               <a href="Principal"></a>
-              <img className="fit" src={logolargo} alt="" />
-              <a />
-            </Link>
-          </div>
-          <div className="lg:flex md:flex lg:flex-1 items mt-2 center justify-end hidden">
-            <div className="flex-10">
-              <ul className="flex gap-6 mr-24 my-3 text-[18px]">
-                <Link to="/">
-                  <li className="hover:text-main-white transition hover:border-main-white cursor-pointer">
-                    Principal
-                  </li>
-                </Link>
-                <Link to="/list">
-                  <li className="hover:text-main-white ml-2 transition hover:border-main-white cursor-pointer">
-                    Productos
-                  </li>
-                </Link>
-                <Link to="/about">
-                  <li className="hover:text-main-white transition hover:border-main-white cursor-pointer">
-                    Quienes somos
-                  </li>
-                </Link>
-              </ul>
-            </div>
-          </div>
-          <div>{click && contenido}</div>
+    <img className="fit" src={logolargo} alt="" />
+    <a />
+    </Link>
+    </div>
+    <div className="lg:flex md:flex lg:flex-1 items mt-2 center justify-end hidden">
+      <div className="flex-10">
+        <ul className="flex gap-6 mr-24 my-3 text-[18px]">
+          <Link to="/">
+            <li className="hover:text-main-white transition hover:border-main-white cursor-pointer">
+              Principal
+            </li>
+          </Link>
+          <Link to="/list">
+            <li className="hover:text-main-white ml-2 transition hover:border-main-white cursor-pointer">
+              Productos
+            </li>
+          </Link>
+          <Link to="/about">
+            <li className="hover:text-main-white transition hover:border-main-white cursor-pointer">
+              Quienes somos
+            </li>
+          </Link>
+        </ul>
+      </div>
+    </div>
+    <div>{click && contenido}</div>
 
-          <button className="md:hidden mx-24 transition" onClick={handleClick}>
-            {click ? <FaTimes size={40} /> : <IoIosMenu size={40} />}
-          </button>
-          <div className="my-4  flex justify-between relative">
-            <IoSearchOutline
-              size={28}
-              className="mr-5 mt-1 text-gray-500 cursor-pointer transition ease-in-out delay-20 bg-main-yellow hover:-translate-y-1 hover:scale-110 duration-100"
-              onClick={handleSearchClick}
-            />
-            {isExpanded && (
-              <form
-                action=""
-                className=" absolute top-10 right-5 w-64"
-                ref={searchRef}
-              >
-                <input
-                  type="search"
-                  className="pl-3 pr-3 py-2 border rounded w-full transition-opacity duration-300 ease-in-out opacity-100 transform scale-100"
-                  placeholder="Buscar..."
-                />
-              </form>
-            )}
-            <Link to="/carro">
-              <button className="mr-5 mt-1 transition ease-in-out delay-20 bg-main-yellow hover:-translate-y-1 hover:scale-110 duration-100">
-                <HiOutlineShoppingCart size={28} />
-              </button>
-            </Link>
-            <Link to={diruser}>
-              <button className=" mt-1 transition ease-in-out delay-20 bg-main-yellow hover:-translate-y-1 hover:scale-110 duration-100">
-                <IoPersonCircleOutline size={28} />
-              </button>
-            </Link>
-          </div>
-        </div>
-      </nav>
+    <button className="md:hidden mx-24 transition" onClick={handleClick}>
+      {click ? <FaTimes size={40} /> : <IoIosMenu size={40} />}
+    </button>
+    <div className="my-4  flex justify-between relative">
+      <IoSearchOutline
+        size={28}
+        className="mr-5 mt-1 text-gray-500 cursor-pointer transition ease-in-out delay-20 bg-main-yellow hover:-translate-y-1 hover:scale-110 duration-100"
+        onClick={handleSearchClick}
+      />
+      {isExpanded && (
+        <form
+          action=""
+          className=" absolute top-10 right-5 w-64"
+          ref={searchRef}
+        >
+          <input
+            type="search"
+            className="pl-3 pr-3 py-2 border rounded w-full transition-opacity duration-300 ease-in-out opacity-100 transform scale-100"
+            placeholder="Buscar..."
+          />
+        </form>
+      )}
+
+
+	  {user ? (
+		  <Link to="/carro">
+			<button className="mr-5 mt-1 transition ease-in-out delay-20 bg-main-yellow hover:-translate-y-1 hover:scale-110 duration-100">
+			  <HiOutlineShoppingCart size={28} />
+			</button>
+          </Link>
+	  ): (
+		<p></p>
+	  )}
+
+
+      <Link to={diruser}>
+        <button className=" mt-1 transition ease-in-out delay-20 bg-main-yellow hover:-translate-y-1 hover:scale-110 duration-100">
+          <IoPersonCircleOutline size={28} />
+        </button>
+      </Link>
+    </div>
+    </div>
+    </nav>
     </>
   );
 };
