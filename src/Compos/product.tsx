@@ -23,24 +23,24 @@ const Product: React.FC<ProductProps> = ({
     ? JSON.parse(sessionStorage.getItem("user")!)
     : null;
 
-  console.log("Usuario en sesión:", user);
-
   const [quantity, setQuantity] = useState<number>(0);
   const [carritoItems, setCarritoItems] = useState([]);
 
   useEffect(() => {
-    const fetchCarrito = async () => {
-      try {
-        const response = await fetch(`${apiUrl}/carrito/${user.id}`); // Cambia `1` por el ID del usuario actual
-        const data = await response.json();
-        setCarritoItems(data.carrito_items);
-      } catch (error) {
-        console.error("Error al obtener el carrito:", error);
-      }
-    };
+    if (user) {
+      const fetchCarrito = async () => {
+        try {
+          const response = await fetch(`${apiUrl}/carrito/${user.id}`);
+          const data = await response.json();
+          setCarritoItems(data.carrito_items);
+        } catch (error) {
+          console.error("Error al obtener el carrito:", error);
+        }
+      };
 
-    fetchCarrito();
-  }, [user.id]);
+      fetchCarrito();
+    }
+  }, [user]);
 
   // Calcula el stock disponible para el producto actual
   const stockDisponible =
@@ -49,6 +49,12 @@ const Product: React.FC<ProductProps> = ({
 
   const handleAddToCart = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (!user) {
+      console.error("No hay un usuario en sesión.");
+      alert("Debes iniciar sesión para agregar productos al carrito.");
+      return;
+    }
 
     const userId = user.id;
     const url = `${apiUrl}/carrito/${userId}`;
@@ -90,19 +96,19 @@ const Product: React.FC<ProductProps> = ({
   };
 
   return (
-    <>
-      <div className="flex items-center justify-center border-b-2 border-main-black  p-4">
-        <div className="object-cover ">
-          <img className="w-24 h-24 object-cover " src={image} alt={name} />
-        </div>
-        <div className="px-[10vh]">
-          <div className="font-bold text-xl mb-2">{name}</div>
-          <p className="text-gray-700 text-base">${price.toFixed(2)}</p>
-        </div>
-        <div className="flex-1 px-[10vh]">
-          <div className="text-xl mb-2">{desc}</div>
-        </div>
-        <div className="px-[10vh] flex flex-col">
+    <div className="flex items-center justify-center border-b-2 border-main-black  p-4">
+      <div className="object-cover">
+        <img className="w-24 h-24 object-cover" src={image} alt={name} />
+      </div>
+      <div className="px-[10vh]">
+        <div className="font-bold text-xl mb-2">{name}</div>
+        <p className="text-gray-700 text-base">${price.toFixed(2)}</p>
+      </div>
+      <div className="flex-1 px-[10vh]">
+        <div className="text-xl mb-2">{desc}</div>
+      </div>
+      <div className="px-[10vh] flex flex-col">
+        {user ? (
           <form onSubmit={handleAddToCart} action="post" className="">
             <button type="submit" className="text-black font-bold py-2">
               Agregar al carrito
@@ -118,9 +124,11 @@ const Product: React.FC<ProductProps> = ({
               className="w-12 border rounded-md flex ml-10 text-center"
             />
           </form>
-        </div>
+        ) : (
+          <p>Inicia sesión para agregar productos al carrito.</p>
+        )}
       </div>
-    </>
+    </div>
   );
 };
 

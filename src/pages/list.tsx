@@ -17,12 +17,9 @@ const Lista = () => {
       .catch((error) => console.error("Error:", error));
   }, []);
 
- const user = sessionStorage.getItem("user")
-    ? JSON.parse(sessionStorage.getItem("user")!)
-    : null;
-  console.log("Usuario en sesión:", user);
 
 
+  
   return (
     <>
       {console.log(import.meta.env.VITE_DOMAIN)}
