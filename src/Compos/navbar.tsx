@@ -43,13 +43,10 @@ const Navbar: React.FC = () => {
   const user = sessionStorage.getItem("user")
     ? JSON.parse(sessionStorage.getItem("user")!)
     : null;
-  console.log("Usuario en sesión:", user);
 
   if (user) {
-    console.log("Usuario en sesión:", user);
     diruser = "/info";
   } else {
-    console.log("No hay usuario en sesión");
     diruser = "/login";
   }
 

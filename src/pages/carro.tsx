@@ -7,6 +7,10 @@ const apiUrl = import.meta.env.VITE_DOMAIN;
 
 
 
+
+
+
+
 const Carro = () => {
   
   const user = sessionStorage.getItem("user")
@@ -15,7 +19,7 @@ const Carro = () => {
   /* console.log("Usuario en sesión:", user); */
 
     const [carritoItems, setCarritoItems] = useState([]);
-
+  
   useEffect(() => {
     if (user) {
       const fetchCarrito = async () => {
@@ -42,6 +46,36 @@ const Carro = () => {
 	(total, item) => total + item.producto.precio * item.cantidad,
 	0
   );
+
+  const handlePurchase = async () => {
+    if (!user) {
+      alert("Debes iniciar sesión para realizar una compra.");
+      return;
+    }
+  
+    try {
+      const response = await fetch(`${apiUrl}/factura/${user.id}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+  
+      if (response.ok) {
+        const factura = await response.json();
+        alert(
+          `Compra realizada con éxito.\nFactura ID: ${factura.id}\nTotal: $${factura.total.toFixed(2)}`
+        );
+        // Opcional: podrías forzar un refetch del carrito después de la compra si es necesario.
+      } else {
+        const error = await response.json();
+        alert(`Error al realizar la compra: ${error.error}`);
+      }
+    } catch (error) {
+      console.error("Error al procesar la compra:", error);
+      alert("Hubo un error al realizar la compra.");
+    }
+  };
   
   if (user) {
     return (
@@ -56,7 +90,8 @@ const Carro = () => {
           <div className="p-4 ml-10">Productos: {cantidadProductos}</div>
 		  <div className="p-4 ml-10">Total: ${totalPrecio}</div>
           <div className="mr-10">
-            <button className="bg-main-yellow rounded-md p-4">
+            <button className="bg-main-yellow rounded-md p-4"
+            onClick={handlePurchase}>
               Realizar Compra
             </button>
           </div>

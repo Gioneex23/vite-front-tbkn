@@ -1,19 +1,16 @@
-import React from "react";
-import { ProductProps } from "./product";
+interface ProductFacProps {
+  name: string;
+  price: number;
+  quantity: number;
+}
 
-const ProductFac: React.FC<ProductProps> = ({ name, price }) => {
+const ProductFac = ({ name, price, quantity }: ProductFacProps) => {
   return (
-    <>
-      <div className="border-b border-main-black  p-4">
-        <div className="flex justify-between">
-          <div className="font-bold text-xl mb-2 mr-5">{name}</div>
-          <p className=" mt-1">${price.toFixed(2)}</p>
-          <div className="flex  justify-end">
-            <p>Cantidad: {}</p>
-          </div>
-        </div>
-      </div>
-    </>
+    <div className="flex flex-row border-b border-main-black p-4">
+      <p className="basis-1/3">{name}</p>
+      <p className="basis-1/3">Cantidad: {quantity}</p>
+      <p className="basis-1/3">Precio: ${price.toFixed(2)}</p>
+    </div>
   );
 };
 

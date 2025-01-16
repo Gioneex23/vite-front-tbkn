@@ -2,37 +2,62 @@ import { useEffect, useState } from "react";
 import Footer from "../Compos/footer";
 import Navbar from "../Compos/navbar";
 import { useNavigate } from "react-router-dom";
-import ProductFac from "../Compos/product_fac";
-import Fac from "../Compos/fac";
+import Factura from "../Compos/fac";
 const apiUrl = import.meta.env.VITE_DOMAIN;
+
+interface FacturaType {
+  id: number;
+  fecha: string;
+  total: number;
+  estado: string;
+  factura_items: Array<{
+    id: number;
+    cantidad: number;
+    precio: number;
+    producto: {
+      id: number;
+      nombre: string;
+      precio: number;
+    };
+  }>;
+}
 
 const Info = () => {
   const [user, setUser] = useState(null);
+  const [facturas, setFacturas] = useState<FacturaType[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [isVisible, setIsVisible] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
-    const fetchUser = async () => {
+    const fetchUserAndFacturas = async () => {
       try {
-        // Cambia este correo por el del usuario autenticado
         const user = sessionStorage.getItem("user")
           ? JSON.parse(sessionStorage.getItem("user")!)
           : null;
-        console.log("Usuario en sesión:", user);
+        
+        if (!user) {
+          throw new Error("Usuario no encontrado");
+        }
 
         const email = user.email;
 
-        const response = await fetch(
-          `${apiUrl}/usuarios/email/${email}`
-        );
-        if (!response.ok) {
+        // Fetch user data
+        const userResponse = await fetch(`${apiUrl}/usuarios/email/${email}`);
+        if (!userResponse.ok) {
           throw new Error("Error al obtener los datos del usuario");
         }
+        const userData = await userResponse.json();
+        setUser(userData);
 
-        const data = await response.json();
-        setUser(data);
+        // Fetch facturas for the user
+        const facturasResponse = await fetch(`${apiUrl}/factura/${userData.id}`);
+        if (!facturasResponse.ok) {
+          throw new Error("Error al obtener las facturas");
+        }
+        const facturasData = await facturasResponse.json();
+        setFacturas(facturasData);
+
       } catch (err) {
         console.error(err);
         setError("No se pudo cargar la información del usuario.");
@@ -41,17 +66,12 @@ const Info = () => {
       }
     };
 
-    fetchUser();
+    fetchUserAndFacturas();
   }, []);
 
-  const toggleVisibility = () => {
-    setIsVisible(!isVisible);
-  };
-  // Manejar el logout
   const handleLogout = () => {
-    // Aquí puedes eliminar cualquier información de autenticación (por ejemplo, un token o correo almacenado)
-    sessionStorage.removeItem("user"); // Ejemplo: eliminar el usuario de sessionStorage
-    navigate("/login"); // Redirige al usuario a la página de inicio de sesión
+    sessionStorage.removeItem("user");
+    navigate("/login");
   };
 
   if (loading) {
@@ -84,15 +104,15 @@ const Info = () => {
 
   return (
     <>
-      <div className=" ">
+      <div className="">
         <Navbar />
       </div>
-      <div className="flex flex-row  mx-auto mt-10">
+      <div className="flex flex-row mx-auto mt-10">
         <div className="flex flex-col basis-1/2 ml-10">
-          <div className="flex   mb-5">
+          <div className="flex mb-5">
             <h1 className="text-4xl font-bold">Perfil de Usuario</h1>
           </div>
-          <div className="flex flex-col border border-main-black shadow-md rounded-lg p-6  max-w-lg">
+          <div className="flex flex-col border border-main-black shadow-md rounded-lg p-6 max-w-lg">
             <p className="text-xl font-semibold">Información del usuario:</p>
             <ul className="mt-4 space-y-3 text-lg">
               <li>
@@ -110,44 +130,34 @@ const Info = () => {
             </ul>
             <button
               onClick={handleLogout}
-              className="bg-main-yellow text-white px-5 py-2 mt-3  rounded font-bold"
+              className="bg-main-yellow text-white px-5 py-2 mt-3 rounded font-bold"
             >
               Cerrar Sesión
             </button>
           </div>
         </div>
-        <div className="flex flex-col basis-1/2 ">
+        <div className="flex flex-col basis-1/2">
           <h1 className="text-4xl font-bold">Historial de Compras</h1>
           <div className="border border-main-black shadow-md rounded-lg p-6 mt-5 max-w-2xl">
-            <div
-              id="capsula"
-              className="flex flex-row border border-main-yellow rounded p-4"
-            >
-              <p className="basis-1/2 text-xl font-bold">Fac_2025_15_01</p>
-              <p className="basis-1/2 text-xl">Valor de la Factura: {} </p>
-              <button
-                className="ml-auto bg-main-yellow font-bold py-1 px-4 rounded "
-                onClick={toggleVisibility}
-              >
-                {isVisible ? "Esconder" : "Mostrar"}
-              </button>
-            </div>
-            <div
-              className={`mx-5 border border-main-black rounded mt-2 border-b-0 transition-all duration-1000 ease-in-out transform ${
-                isVisible ? "max-h-screen opacity-100" : "max-h-0 opacity-0"
-              } overflow-hidden`}
-            >
-              {isVisible && (
-                <>
-                  <ProductFac name="Producto 1" price={100} />
-                  <ProductFac name="Producto 2" price={200} />
-                </>
-              )}
-            </div>
+            {facturas.length > 0 ? (
+              facturas.map((factura) => (
+                <Factura
+                  key={factura.id}
+                  id={factura.id}
+                  fecha={factura.fecha}
+                  total={factura.total}
+                  estado={factura.estado}
+                  factura_items={factura.factura_items}
+                />
+              ))
+            ) : (
+              <p className="text-center text-lg text-gray-500">
+                No hay facturas disponibles
+              </p>
+            )}
           </div>
         </div>
       </div>
-
       <Footer />
     </>
   );

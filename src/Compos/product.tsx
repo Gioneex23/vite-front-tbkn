@@ -19,20 +19,23 @@ const Product: React.FC<ProductProps> = ({
   stock,
   productId,
 }) => {
-  const user = sessionStorage.getItem("user")
-    ? JSON.parse(sessionStorage.getItem("user")!)
-    : null;
+  const [user, setUser] = useState(() => {
+    const storedUser = sessionStorage.getItem("user");
+    return storedUser ? JSON.parse(storedUser) : null;
+  });
 
   const [quantity, setQuantity] = useState<number>(0);
-  const [carritoItems, setCarritoItems] = useState([]);
+  const [carritoItems, setCarritoItems] = useState<any[]>([]);
+  const [carritoFetched, setCarritoFetched] = useState(false); // Flag para evitar múltiples fetches.
 
   useEffect(() => {
-    if (user) {
+    if (user && !carritoFetched) {
       const fetchCarrito = async () => {
         try {
           const response = await fetch(`${apiUrl}/carrito/${user.id}`);
           const data = await response.json();
-          setCarritoItems(data.carrito_items);
+          setCarritoItems(data.carrito_items || []);
+          setCarritoFetched(true); // Evita futuras llamadas.
         } catch (error) {
           console.error("Error al obtener el carrito:", error);
         }
@@ -40,9 +43,8 @@ const Product: React.FC<ProductProps> = ({
 
       fetchCarrito();
     }
-  }, [user]);
+  }, [user, carritoFetched]); // carritoFetched asegura que el efecto no se repita innecesariamente.
 
-  // Calcula el stock disponible para el producto actual
   const stockDisponible =
     carritoItems.find((item: any) => item.productoId === productId)?.stockDisponible ??
     stock;
@@ -81,14 +83,13 @@ const Product: React.FC<ProductProps> = ({
         const error = await response.json();
         console.error("Error al agregar al carrito:", error.error);
         alert(error.error);
-
         return;
       }
 
       const carritoActualizado = await response.json();
-      console.log("Carrito actualizado:", carritoActualizado);
       alert("Producto agregado al carrito con éxito!");
       setQuantity(0);
+      setCarritoFetched(false); // Permite refetch si el carrito cambia.
     } catch (error) {
       console.error("Error de red:", error);
       alert("Hubo un error al agregar al carrito.");
@@ -118,7 +119,7 @@ const Product: React.FC<ProductProps> = ({
               name="num_items"
               id={`${productId}`}
               min="0"
-              max={stock}
+              max={stockDisponible} // Usar stock disponible calculado.
               value={quantity}
               onChange={(e) => setQuantity(parseInt(e.target.value))}
               className="w-12 border rounded-md flex ml-10 text-center"
