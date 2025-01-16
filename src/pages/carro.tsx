@@ -1,6 +1,5 @@
 import Footer from "../Compos/footer";
 import Navbar from "../Compos/navbar";
-import Product from "../Compos/product";
 import ProductCar from "../Compos/product_car";
 import pcimg from "../assets/pc.webp";
 

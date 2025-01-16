@@ -1,12 +1,15 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Footer from "../Compos/footer";
 import Navbar from "../Compos/navbar";
 import { useNavigate } from "react-router-dom";
+import ProductFac from "../Compos/product_fac";
+import Fac from "../Compos/fac";
 
 const Info = () => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [isVisible, setIsVisible] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -18,9 +21,11 @@ const Info = () => {
           : null;
         console.log("Usuario en sesión:", user);
 
-        const email = user.email; 
+        const email = user.email;
 
-        const response = await fetch(`http://localhost:5000/api/usuarios/email/${email}`);
+        const response = await fetch(
+          `http://localhost:5000/api/usuarios/email/${email}`
+        );
         if (!response.ok) {
           throw new Error("Error al obtener los datos del usuario");
         }
@@ -38,6 +43,9 @@ const Info = () => {
     fetchUser();
   }, []);
 
+  const toggleVisibility = () => {
+    setIsVisible(!isVisible);
+  };
   // Manejar el logout
   const handleLogout = () => {
     // Aquí puedes eliminar cualquier información de autenticación (por ejemplo, un token o correo almacenado)
@@ -75,29 +83,70 @@ const Info = () => {
 
   return (
     <>
-      <div className="bg-main-yellow shadow-xl mb-1">
+      <div className=" ">
         <Navbar />
       </div>
-      <div className="container mx-auto mt-10">
-        <div className="flex justify-between items-center mb-5">
-          <h1 className="text-4xl font-bold">Perfil de Usuario</h1>
-          <button
-            onClick={handleLogout}
-            className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600 font-bold"
-          >
-            Cerrar Sesión
-          </button>
+      <div className="flex flex-row  mx-auto mt-10">
+        <div className="flex flex-col basis-1/2 ml-10">
+          <div className="flex   mb-5">
+            <h1 className="text-4xl font-bold">Perfil de Usuario</h1>
+          </div>
+          <div className="flex flex-col border border-main-black shadow-md rounded-lg p-6  max-w-lg">
+            <p className="text-xl font-semibold">Información del usuario:</p>
+            <ul className="mt-4 space-y-3 text-lg">
+              <li>
+                <strong>Nombre:</strong> {user.nombre}
+              </li>
+              <li>
+                <strong>Apellido:</strong> {user.apellido}
+              </li>
+              <li>
+                <strong>Correo Electrónico:</strong> {user.email}
+              </li>
+              <li>
+                <strong>Tipo:</strong> {user.tipo}
+              </li>
+            </ul>
+            <button
+              onClick={handleLogout}
+              className="bg-main-yellow text-white px-5 py-2 mt-3  rounded font-bold"
+            >
+              Cerrar Sesión
+            </button>
+          </div>
         </div>
-        <div className="bg-main-white shadow-md rounded-lg p-6 mx-auto max-w-lg">
-          <p className="text-xl font-semibold">Información del usuario:</p>
-          <ul className="mt-4 space-y-3 text-lg">
-            <li><strong>Nombre:</strong> {user.nombre}</li>
-            <li><strong>Apellido:</strong> {user.apellido}</li>
-            <li><strong>Correo Electrónico:</strong> {user.email}</li>
-            <li><strong>Tipo:</strong> {user.tipo}</li>
-          </ul>
+        <div className="flex flex-col basis-1/2 ">
+          <h1 className="text-4xl font-bold">Historial de Compras</h1>
+          <div className="border border-main-black shadow-md rounded-lg p-6 mt-5 max-w-2xl">
+            <div
+              id="capsula"
+              className="flex flex-row border border-main-yellow rounded p-4"
+            >
+              <p className="basis-1/2 text-xl font-bold">Fac_2025_15_01</p>
+              <p className="basis-1/2 text-xl">Valor de la Factura: {} </p>
+              <button
+                className="ml-auto bg-main-yellow font-bold py-1 px-4 rounded "
+                onClick={toggleVisibility}
+              >
+                {isVisible ? "Esconder" : "Mostrar"}
+              </button>
+            </div>
+            <div
+              className={`mx-5 border border-main-black rounded mt-2 border-b-0 transition-all duration-1000 ease-in-out transform ${
+                isVisible ? "max-h-screen opacity-100" : "max-h-0 opacity-0"
+              } overflow-hidden`}
+            >
+              {isVisible && (
+                <>
+                  <ProductFac name="Producto 1" price={100} />
+                  <ProductFac name="Producto 2" price={200} />
+                </>
+              )}
+            </div>
+          </div>
         </div>
       </div>
+
       <Footer />
     </>
   );

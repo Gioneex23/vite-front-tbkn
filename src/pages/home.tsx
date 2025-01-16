@@ -6,7 +6,6 @@ import pcimg from "../assets/pc.webp";
 import { Link } from "react-router-dom";
 
 const Home = () => {
-
   const user = sessionStorage.getItem("user")
     ? JSON.parse(sessionStorage.getItem("user")!)
     : null;
