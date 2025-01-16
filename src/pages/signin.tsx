@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-
+const apiUrl = import.meta.env.VITE_DOMAIN;
 const Signin = () => {
   const [formData, setFormData] = useState({
     nombre_user: "",
@@ -26,7 +26,7 @@ const Signin = () => {
     }
 
     try {
-      const response = await fetch("http://localhost:5000/api/usuarios", {
+      const response = await fetch("${apiUrl}/usuarios", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

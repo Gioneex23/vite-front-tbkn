@@ -4,6 +4,7 @@ import Navbar from "../Compos/navbar";
 import { useNavigate } from "react-router-dom";
 import ProductFac from "../Compos/product_fac";
 import Fac from "../Compos/fac";
+const apiUrl = import.meta.env.VITE_DOMAIN;
 
 const Info = () => {
   const [user, setUser] = useState(null);
@@ -24,7 +25,7 @@ const Info = () => {
         const email = user.email;
 
         const response = await fetch(
-          `http://localhost:5000/api/usuarios/email/${email}`
+          `${apiUrl}/usuarios/email/${email}`
         );
         if (!response.ok) {
           throw new Error("Error al obtener los datos del usuario");

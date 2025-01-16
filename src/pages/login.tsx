@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { FaGoogle } from "react-icons/fa";
 import { FaFacebookF } from "react-icons/fa";
 import { useState } from "react";
-
+const apiUrl = import.meta.env.VITE_DOMAIN;
 const Login = () => {
   const [formData, setFormData] = useState({
     email: "",
@@ -20,7 +20,7 @@ const Login = () => {
     e.preventDefault();
   
     try {
-      const response = await fetch(`http://localhost:5000/api/usuarios/email/${formData.email}`, {
+      const response = await fetch(`${apiUrl}/usuarios/email/${formData.email}`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
