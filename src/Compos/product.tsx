@@ -118,7 +118,7 @@ const Product: React.FC<ProductProps> = ({
               name="num_items"
               id={`${productId}`}
               min="0"
-              max={stockDisponible}
+              max={stock}
               value={quantity}
               onChange={(e) => setQuantity(parseInt(e.target.value))}
               className="w-12 border rounded-md flex ml-10 text-center"
